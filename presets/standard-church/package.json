@@ -1,0 +1,25 @@
+{
+  "id": "standard-church",
+  "title": "ChurchCast Standard Church",
+  "folder": "ChurchCast-Standard-Church",
+  "version": "0.1.0",
+  "cameras": 3,
+  "scenes": [
+    "01 Countdown",
+    "02 Welcome",
+    "03 Main Camera",
+    "04 Camera 2",
+    "05 Camera 3",
+    "06 Camera with Lower Third",
+    "07 Picture-in-Picture",
+    "08 Worship Lyrics",
+    "09 Hymn Presentation",
+    "10 Bible Verse",
+    "11 Sermon Presentation",
+    "12 Preacher Identification",
+    "13 Announcements",
+    "14 Offering",
+    "15 Closing"
+  ],
+  "collection": "ChurchCast-Standard-Church.json"
+}

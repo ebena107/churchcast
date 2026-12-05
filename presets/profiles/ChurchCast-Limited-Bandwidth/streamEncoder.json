@@ -1,0 +1,7 @@
+{
+  "rate_control": "CBR",
+  "bitrate": 1500,
+  "keyint_sec": 2,
+  "preset": "veryfast",
+  "profile": "high"
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "limited",
+    "name": "ChurchCast Limited Bandwidth",
+    "folder": "ChurchCast-Limited-Bandwidth",
+    "width": 852,
+    "height": 480,
+    "fps": 30,
+    "videoKbps": 1500,
+    "audioKbps": 128,
+    "minUploadMbps": 3
+  },
+  {
+    "id": "standard",
+    "name": "ChurchCast Standard Broadband",
+    "folder": "ChurchCast-Standard-Broadband",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "videoKbps": 4000,
+    "audioKbps": 128,
+    "minUploadMbps": 7
+  },
+  {
+    "id": "high",
+    "name": "ChurchCast High Speed",
+    "folder": "ChurchCast-High-Speed",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "videoKbps": 6000,
+    "audioKbps": 160,
+    "minUploadMbps": 10
+  }
+]

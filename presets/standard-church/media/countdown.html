@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHURCHCAST countdown</title>
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  #t { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
+       font: 700 70vh "Segoe UI", Arial, sans-serif; color: #fff; font-variant-numeric: tabular-nums;
+       text-shadow: 0 4px 24px rgba(0,0,0,.5); }
+  #t.done { font-size: 34vh; }
+</style>
+</head>
+<body>
+<div id="t"></div>
+<script>
+// Options go in the Browser Source URL: ?minutes=10&done=Starting%20now
+// or count down to a clock time:        ?until=09:00
+const q = new URLSearchParams(location.search);
+let end;
+const until = q.get('until');
+if (until && /^\d{1,2}:\d{2}$/.test(until)) {
+  const [h, m] = until.split(':').map(Number);
+  end = new Date().setHours(h, m, 0, 0);
+} else {
+  end = Date.now() + (Number(q.get('minutes')) || 5) * 60000;
+}
+const el = document.getElementById('t');
+function tick() {
+  const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+  if (s === 0) { el.textContent = q.get('done') || 'Starting now'; el.className = 'done'; return; }
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  el.textContent = (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(sec).padStart(2, '0');
+  el.className = '';
+}
+tick();
+setInterval(tick, 250);
+</script>
+</body>
+</html>

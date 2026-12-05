@@ -1,0 +1,20 @@
+{
+  "id": "small-church",
+  "title": "ChurchCast Small Church",
+  "folder": "ChurchCast-Small-Church",
+  "version": "0.1.0",
+  "cameras": 1,
+  "scenes": [
+    "01 Starting Soon",
+    "02 Welcome",
+    "03 Live Worship",
+    "04 Live Preaching",
+    "05 Full-Screen Presentation",
+    "06 Bible Scripture",
+    "07 Hymn and Lyrics",
+    "08 Announcements",
+    "09 Offering",
+    "10 Closing Thank You"
+  ],
+  "collection": "ChurchCast-Small-Church.json"
+}

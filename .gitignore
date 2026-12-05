@@ -1,0 +1,7 @@
+.claude/
+site/
+dist/
+__pycache__/
+verify-output/
+*.local.json
+service.json

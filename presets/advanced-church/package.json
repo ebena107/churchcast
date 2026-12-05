@@ -1,0 +1,30 @@
+{
+  "id": "advanced-church",
+  "title": "ChurchCast Advanced Church",
+  "folder": "ChurchCast-Advanced-Church",
+  "version": "0.1.0",
+  "cameras": 4,
+  "scenes": [
+    "01 Countdown",
+    "02 Welcome",
+    "03 Camera 1",
+    "04 Camera 2",
+    "05 Camera 3",
+    "06 Camera 4",
+    "07 Camera with Lower Third",
+    "08 Picture-in-Picture",
+    "09 Split Screen",
+    "10 Worship Lyrics",
+    "11 Hymn Full Screen",
+    "12 Bible Verse",
+    "13 Scripture Full Screen (manual)",
+    "14 Sermon with Slides",
+    "15 Speaker Identification",
+    "16 Full-Screen Presentation",
+    "17 Announcements",
+    "18 Offering",
+    "19 Intermission",
+    "20 Closing"
+  ],
+  "collection": "ChurchCast-Advanced-Church.json"
+}
