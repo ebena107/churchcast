@@ -22,12 +22,13 @@ Method: an isolated portable copy of OBS 33.0.3 without third-party plugins, on 
 - `Fix-Paths.ps1` rewrote paths, including a folder name with a space.
 - Three profiles loaded and recorded; OBS log showed CBR, 1500 / 4000 / 6000 kbps and a keyframe every 60 frames at 30 fps.
 - HymnFlow dock drove the lyrics browser source.
+- Re-test (2026-12-12): the released Small Church ZIP, extracted to `C:\ChurchCast`, loaded in a fresh isolated OBS with HymnFlow in `C:\HymnFlow`: 10 scenes, no missing files, countdown running, lyrics source loaded from the default path.
 - Setup Wizard in a Chromium-based browser: built a ZIP with valid checksums, customised text, accent colour, countdown and noise suppression. The same customisation applied to the Small Church collection loaded in the test OBS.
 
 ## Not verified
 
 - Installation on a clean Windows computer.
-- The click-through of the **Scene Collection > Import** and **Profile > Import** dialogs (files were placed in the test OBS configuration directly).
+- The click-through of the **Scene Collection > Import** and **Profile > Import** dialogs (files were placed in the test OBS configuration directly; the test tooling could not control the isolated OBS window).
 - Real cameras, capture cards, mixers, audio quality and lip sync.
 - Streaming to YouTube, Facebook or any RTMP server.
 - Optional plugins and phone cameras.

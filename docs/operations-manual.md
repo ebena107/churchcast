@@ -64,9 +64,9 @@ Scenes: [SRC] Church Audio > double-click "Church Audio Input (assign device)" >
 - **Success:** a recording sounds clear in headphones.
 
 ## 8. Configure HymnFlow
-- **Do / click:** follow [HymnFlow](hymnflow.html): extract to `C:\HymnFlow`, **Docks > Custom Browser Docks**, import hymns.
+- **Do / click:** follow [HymnFlow](hymnflow.html): extract the ZIP to `C:\` and rename the folder to `HymnFlow`, then **Docks > Custom Browser Docks**, import hymns.
 - **Expect:** the dock lists sample hymns.
-- **Common mistake:** dock and overlay loaded from different folders.
+- **Common mistake:** an extra folder level (`C:\HymnFlow\hymnflow-v2.12.0-lite\...`), or dock and overlay loaded from different folders.
 - **Troubleshooting:** [HymnFlow not displaying lyrics](troubleshooting.html).
 - **Success:** a verse appears in the lyrics scene and changes with `→`.
 

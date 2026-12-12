@@ -2,6 +2,11 @@
 
 Format: Keep a Changelog. Versioning: Semantic Versioning.
 
+## [Unreleased]
+
+### Fixed
+- HymnFlow install steps: its ZIP contains one top-level folder, so it must be extracted to `C:\` and renamed to `HymnFlow`.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

@@ -25,8 +25,9 @@ Captured from OBS 33.0.3 with HymnFlow 2.12.0 (blue area is the unassigned camer
 ## Install
 
 1. Download `hymnflow-v2.12.0-lite.zip` (or newer).
-2. Extract so that `C:\HymnFlow\obs-overlay\index.html` exists. If Windows adds an extra folder level, move the contents up.
-3. Using another folder? Run `tools\Fix-Paths.bat -HymnFlowFolder "D:\Your\HymnFlow"` from your package.
+2. Right-click the ZIP > **Extract All...** and set the destination to `C:\` (delete the folder name Windows suggests). The ZIP contains one folder, so you get `C:\hymnflow-v2.12.0-lite`.
+3. Rename that folder to `HymnFlow`. Check that `C:\HymnFlow\obs-overlay\index.html` exists; if you see an extra `hymnflow-v2.12.0-lite` folder inside, move its contents up one level.
+4. Using another folder? Run `tools\Fix-Paths.bat -HymnFlowFolder "D:\Your\HymnFlow"` from your package.
 
 ## Add the control dock (manual, once)
 
