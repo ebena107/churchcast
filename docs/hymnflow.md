@@ -12,7 +12,7 @@
 | Method | A **custom browser dock** controls, a **Browser Source** displays. Both from the same folder |
 | Licence | GPL. Releases up to 2.12.0 under GPL-2.0; later source is GPL-3.0-or-later |
 | Tested by CHURCHCAST | Windows 11, OBS 33.0.3, HymnFlow 2.12.0 lite: a hymn verse and a KJV passage displayed in ChurchCast scenes |
-| Not tested | Separate scripture overlay mode, phone remote, stage view, global hotkeys, macOS, Linux |
+| Not tested | Phone remote on a real phone, pressing real keys bound in OBS Settings > Hotkeys, macOS, Linux |
 
 ## What it looks like
 
@@ -85,4 +85,13 @@ Capture PowerPoint or another program in `[SRC] Presentation` and use the full-s
 In the HymnFlow dock you can set **Scripture target** to **Separate scripture overlay**. Then a verse is drawn by its own browser source (`scripture.html`) and can appear while lyrics stay on screen.
 
 Both layers default to the bottom of the picture, so a verse and a lyric line then **overlap**. Set the scripture **Layer position** to **Top** (or Middle) in the dock before using this mode. Tested with HymnFlow 2.12.0: a verse at the top and lyrics at the bottom showed together, and **Hide scripture** removed only the verse.
+
+## Hotkeys and stage view: what was checked
+
+Tested with HymnFlow 2.12.0 and OBS 33.0.3 (2026-12-12):
+
+- **Set up hotkeys** created the *HymnFlow Hotkeys* scene with 11 hidden sources. Switching each one on made the dock act (next and previous verse, next line, blank, restore, emergency clear, toggle display) and reset it afterwards. The service-item actions ran without error; **Show Chorus** was not checked on a song that has a chorus.
+- **Stage view** (served over `http://`) asked for the OBS password, then showed the current and next verse, followed the dock (Next Verse moved it on), and showed a message and a countdown sent from the dock.
+
+Not checked: pressing a physical key bound in OBS **Settings > Hotkeys**, and the phone remote on a real phone. After binding keys, press one with the dock unfocused to confirm it works at your church.
 
