@@ -46,3 +46,8 @@ test('customise edits the real collection', () => {
   assert.match(by['Countdown Timer'].settings.url, /minutes=7$/);
   assert.equal(by['Church Audio Input (assign device)'].filters.find((f) => f.name.startsWith('Noise')).enabled, true);
 });
+
+test('dark accent colours are flagged, the default is not', () => {
+  assert.ok(L.accentWarning('#2e7d32'));
+  assert.equal(L.accentWarning('#f5b83d'), null);
+});

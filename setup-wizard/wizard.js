@@ -67,7 +67,7 @@
     output.replaceChildren(
       el('h2', { textContent: `Recommended: ${pkg.name}` }),
       el('p', { textContent: `${pkg.description} ${pkg.scenes} scenes · ${pkg.status}. Streaming profile: ${profile.name}.` }),
-      ...rec.warnings.map((w) => el('p', { className: 'warn', textContent: w })),
+      ...[...rec.warnings, L.accentWarning(details.accent)].filter(Boolean).map((w) => el('p', { className: 'warn', textContent: w })),
       build, status,
       el('details', {}, el('summary', { textContent: 'Read the setup plan' }), el('pre', { textContent: planText })),
     );

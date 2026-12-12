@@ -22,6 +22,7 @@ Method: an isolated portable copy of OBS 33.0.3 without third-party plugins, on 
 - `Fix-Paths.ps1` rewrote paths, including a folder name with a space.
 - Three profiles loaded and recorded; OBS log showed CBR, 1500 / 4000 / 6000 kbps and a keyframe every 60 frames at 30 fps.
 - HymnFlow dock drove the lyrics browser source.
+- Wizard end to end (2026-12-12): the real wizard page, run in headless Edge with a non-square custom logo, a green accent, a church name and a 7-minute countdown, built a ZIP that loaded in a fresh isolated OBS with all of those applied. A dark accent was hard to read, so the wizard now warns about it. The wizard ZIP is stored uncompressed (about 15 MB for Small Church).
 - Re-test (2026-12-12): the released Standard and Advanced ZIPs also loaded with 0 failures (all scenes, items, filters, transitions). HymnFlow's separate scripture overlay was tested in Small Church.
 - Re-test (2026-12-12): the released Small Church ZIP, extracted to `C:\ChurchCast`, loaded in a fresh isolated OBS with HymnFlow in `C:\HymnFlow`: 10 scenes, no missing files, countdown running, lyrics source loaded from the default path.
 - Setup Wizard in a Chromium-based browser: built a ZIP with valid checksums, customised text, accent colour, countdown and noise suppression. The same customisation applied to the Small Church collection loaded in the test OBS.

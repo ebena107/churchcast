@@ -143,7 +143,19 @@ ${rec.warnings.length ? `\n## Please note\n${list(rec.warnings)}\n` : ''}`;
     return collection;
   }
 
-  const api = { QUESTIONS, DEFAULTS, DETAILS, recommend, plan, customise };
+  // The accent colour is used for text on the dark navy background (#0B1426).
+  function accentWarning(accent, background = '#0b1426') {
+    const lum = (hex) => {
+      const n = parseInt(hex.slice(1), 16);
+      return [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
+        .reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+    };
+    const [a, b] = [lum(accent), lum(background)].sort((x, y) => y - x);
+    const ratio = (a + 0.05) / (b + 0.05);
+    return ratio < 4.5 ? 'This accent colour is dark, so small accent-coloured text will be hard to read on the dark background. Pick a brighter colour.' : null;
+  }
+
+  const api = { QUESTIONS, DEFAULTS, DETAILS, recommend, plan, customise, accentWarning };
   if (typeof module !== 'undefined') module.exports = api;
   else root.CCLogic = api;
 })(this);
