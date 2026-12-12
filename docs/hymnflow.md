@@ -79,3 +79,10 @@ HymnFlow ships a few public-domain samples and no hymn collections. Import your 
 ## Not using HymnFlow?
 
 Capture PowerPoint or another program in `[SRC] Presentation` and use the full-screen presentation scene. The Advanced package has `13 Scripture Full Screen (manual)` with editable text.
+
+## Showing verses on a separate layer
+
+In the HymnFlow dock you can set **Scripture target** to **Separate scripture overlay**. Then a verse is drawn by its own browser source (`scripture.html`) and can appear while lyrics stay on screen.
+
+Both layers default to the bottom of the picture, so a verse and a lyric line then **overlap**. Set the scripture **Layer position** to **Top** (or Middle) in the dock before using this mode. Tested with HymnFlow 2.12.0: a verse at the top and lyrics at the bottom showed together, and **Hide scripture** removed only the verse.
+

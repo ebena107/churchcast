@@ -41,7 +41,7 @@ for (const pkg of PACKAGES) {
   console.log('checked', pkg.title);
 }
 
-for (const name of ['ChurchCast Limited Bandwidth', 'ChurchCast Standard Broadband', 'ChurchCast High Speed']) {
+for (const name of process.env.SKIP_RECORDING ? [] : ['ChurchCast Limited Bandwidth', 'ChurchCast Standard Broadband', 'ChurchCast High Speed']) {
   const list = (await obs.call('GetProfileList')).profiles;
   if (!check(list.includes(name), `profile listed: ${name}`)) continue;
   await obs.call('SetCurrentProfile', { profileName: name });
