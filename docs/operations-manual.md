@@ -29,10 +29,14 @@ Right-click ZIP > Extract All... > destination:  C:\ChurchCast
 ```
 - **Expect:** `C:\ChurchCast\ChurchCast-Small-Church\ChurchCast-Small-Church.json`.
 - **Common mistake:** opening files inside the ZIP, or accepting the suggested Downloads folder.
-- **Troubleshooting:** extracted elsewhere? Run `tools\Fix-Paths.bat` and import the `.local.json` it creates. The script is short plain text; read it first if Windows warns you.
+- **Troubleshooting:** extracted elsewhere? Run `Install-ChurchCast.bat` (it fixes the paths itself), or run `tools\Fix-Paths.bat` and import the `.local.json` it creates. The script is short plain text; read it first if Windows warns you.
 - **Success:** the file above exists.
 
 ## 5. Import the scene collection and profile
+**Easiest:** close OBS completely, then double-click `Install-ChurchCast.bat` in the package folder. It asks before each change, adds the scene collection, the streaming profile you pick and the HymnFlow dock, and can undo itself (`Install-ChurchCast.bat -Undo`). Add `-DryRun` to see what it would do first. Then open OBS and go to step 6.
+
+**By hand** (works the same, nothing is installed for you):
+
 ```text
 Scene Collection > Import > add ChurchCast-Small-Church.json > Import
 Scene Collection > ChurchCast Small Church

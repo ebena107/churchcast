@@ -4,6 +4,10 @@ Format: Keep a Changelog. Versioning: Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+- Setup assistant (`Install-ChurchCast.bat`, `tools/Setup-ChurchCast.ps1`): adds the collection, a chosen profile and the HymnFlow dock to OBS, with backups, dry run and undo.
+- Setup Wizard warns when the accent colour is too dark to read.
+
 ### Fixed
 - HymnFlow install steps: its ZIP contains one top-level folder, so it must be extracted to `C:\` and renamed to `HymnFlow`.
 

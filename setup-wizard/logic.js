@@ -106,7 +106,7 @@ ${list(cams)}${a.phones === 'yes' ? '\n- Phones: see guides/audio-video.html.' :
 ${list(platform)}
 
 ## 9. Installation checklist
-${checks(['Install OBS from obsproject.com/download', `Extract this ZIP to C:\\ChurchCast`, `Scene Collection > Import > ${pkg.collection}`, `Profile > Import > profiles/${profile.folder}`, 'Install HymnFlow if listed above', 'Assign cameras and audio in the [SRC] scenes', 'Enter your stream key (never share it)'])}
+${checks(['Install OBS from obsproject.com/download', `Extract this ZIP to C:\\ChurchCast`, `Close OBS, then double-click Install-ChurchCast.bat (or by hand: Scene Collection > Import > ${pkg.collection}, and Profile > Import > profiles/${profile.folder})`, 'Install HymnFlow if listed above', 'Assign cameras and audio in the [SRC] scenes', 'Enter your stream key (never share it)'])}
 
 ## 10. Pre-broadcast tests
 ${checks(['Record 3 minutes and play it back', 'Check lip sync with a clap', 'Show a hymn and a scripture', 'Click through every scene', 'Private test stream for 10 minutes', 'Dropped frames under 1%'])}

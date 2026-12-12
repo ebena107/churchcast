@@ -126,13 +126,16 @@ REQUIRES  Windows 10/11, OBS Studio {OBS} (tested version). HymnFlow 2.12.0+ for
           No third-party OBS plugins.
 
 INSTALL
- 1. This folder should be at  C:\\ChurchCast\\{p['folder']}
-    Somewhere else? Run tools\\Fix-Paths.bat and import the .local.json file it creates.
- 2. HymnFlow: extract to C:\\HymnFlow  (https://github.com/ebena107/HymnFlow/releases/latest)
- 3. OBS > Scene Collection > Import > {p['collection']} , then select "{p['title']}".
- 4. OBS > Profile > Import > one folder inside profiles\\ , then select it.
- 5. Assign devices once, in the scenes starting with [SRC].
- 6. Open guides\\operations-manual.html and follow it.
+ 1. Put this folder at C:\\ChurchCast\\{p['folder']}  (other places work too).
+ 2. HymnFlow: extract its ZIP to C:\\ and rename the folder to HymnFlow
+    (https://github.com/ebena107/HymnFlow/releases/latest)
+ 3. Close OBS, then double-click Install-ChurchCast.bat. It asks before each change.
+    Add -DryRun to preview, -Undo to remove what it added.
+    Prefer by hand?  OBS > Scene Collection > Import > {p['collection']}
+    and OBS > Profile > Import > one folder inside profiles\\ , then select both.
+    (Folder elsewhere, by hand: run tools\\Fix-Paths.bat and import the .local.json it makes.)
+ 4. Open OBS, then assign devices once, in the scenes starting with [SRC].
+ 5. Open guides\\operations-manual.html and follow it.
 
 NOT TESTED  Clean-PC installation, real cameras and mixers, live streaming. See guides\\compatibility.html.
 LICENCE     Scene collection and graphics: CC0 1.0. Scripts: MIT. Guides: CC BY 4.0.
@@ -153,6 +156,7 @@ def build_packages():
             shutil.copytree(ROOT / "presets" / "profiles" / prof["folder"], stage / "profiles" / prof["folder"],
                             ignore=shutil.ignore_patterns("service.json"))
         shutil.copytree(ROOT / "presets" / "common" / "tools", stage / "tools")
+        shutil.copy(ROOT / "presets" / "common" / "Install-ChurchCast.bat", stage / "Install-ChurchCast.bat")
         (stage / "guides" / "images").mkdir(parents=True)
         for g in PACKAGED:
             markdown = templates_md(p["id"]) if g == "scene-templates" else source_markdown(g)

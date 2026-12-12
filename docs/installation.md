@@ -26,6 +26,19 @@ C:\HymnFlow\                      HymnFlow
 Videos\Church Recordings\         recordings (Settings > Output > Recording)
 ```
 
+## The setup assistant
+
+Each package contains `Install-ChurchCast.bat`. Close OBS, double-click it, and answer the questions. It:
+
+- copies the scene collection and the streaming profile you choose into OBS (the same result as **Import**), with file paths pointing at where you really put the package;
+- offers to add the HymnFlow control panel as a dock, and offers to fix HymnFlow if it was extracted one folder too deep;
+- refuses to run while OBS is open, never uses the internet, never touches stream keys, and leaves anything already in OBS alone unless you add `-Replace` (a backup is made first);
+- writes a receipt, so `Install-ChurchCast.bat -Undo` removes exactly what it added.
+
+Useful options: `-DryRun` (show, change nothing), `-StreamingProfile limited|standard|high|all`, `-HymnFlowFolder "D:\path"`, `-NoDock`. The script is plain text in `tools\Setup-ChurchCast.ps1`; read it first if Windows shows a warning. It runs with Windows PowerShell 5.1, which Windows 10 and 11 include.
+
+Tested (2026-12-12) by running it against throwaway OBS settings folders and then opening them in OBS 33.0.3: fresh install, repeat run, `-Replace`, `-Undo`, an existing dock list, a folder name with a space, HymnFlow one folder too deep, and refusing while OBS was open. **Not yet tested on a real church PC.**
+
 ## OBS words in plain language
 
 | Term | Meaning |
