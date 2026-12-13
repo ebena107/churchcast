@@ -6,7 +6,7 @@ Use the search box above. For other faults collect the log with **Help > Log Fil
 - **Symptoms:** Empty device list or black picture.
 - **Possible causes:** Another app holds the camera; cable; Windows privacy setting.
 - **Diagnose:** Open the Windows Camera app; check Privacy & security > Camera.
-- **Solution:** Close other video apps, change USB port, reselect the device in [SRC] Camera N.
+- **Solution:** Close other video apps, change USB port, reselect the device in [SRC] Camera N. The first entry OBS offers can be a phone-camera app with no phone connected (for example an "Iriun Webcam" or DroidCam entry); choose your real camera by name. A laptop camera with a privacy shutter or in a dark room also looks black.
 - **Verify:** Live movement in preview.
 
 ## Black Display Capture
@@ -113,3 +113,10 @@ Use the search box above. For other faults collect the log with **Help > Log Fil
 - **Diagnose:** Mute inputs one at a time.
 - **Solution:** One audio path, monitoring off, mute playback devices.
 - **Verify:** Clean recording.
+
+## A button in OBS does nothing (for example Stop Recording)
+- **Symptoms:** You click Start or Stop and nothing happens; the recording keeps running.
+- **Possible causes:** A small message window from OBS or a plugin is open and blocks the main window. It can be hidden behind OBS or on another screen.
+- **Diagnose:** Look for a message such as "Backtrack starting failed" (from the Vertical Canvas plugin) or any OK button; press Alt+Tab.
+- **Solution:** Press OK on the message, then click the button again. Check the timer at the bottom right to confirm it stopped.
+- **Verify:** The status bar says "Recording saved to ...".
