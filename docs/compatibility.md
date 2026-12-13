@@ -1,6 +1,6 @@
 # Compatibility and Test Report
 
-Checked 2026-12-05.
+First checked 2026-12-05; last updated 2026-12-13.
 
 ## Software matrix
 
@@ -27,16 +27,17 @@ Method: an isolated portable copy of OBS 33.0.3 without third-party plugins, on 
 - HymnFlow hotkey scene and stage view (2026-12-12): see the end of the HymnFlow page. Physical key presses and the phone remote were not tested.
 - Re-test (2026-12-12): the released Standard and Advanced ZIPs also loaded with 0 failures (all scenes, items, filters, transitions). HymnFlow's separate scripture overlay was tested in Small Church.
 - Re-test (2026-12-12): the released Small Church ZIP, extracted to `C:\ChurchCast`, loaded in a fresh isolated OBS with HymnFlow in `C:\HymnFlow`: 10 scenes, no missing files, countdown running, lyrics source loaded from the default path.
+- Real OBS 33.0.3 on Windows 11 (2026-12-13), the everyday installation of one church computer, without touching its existing profiles or collections: **Profile > Import** (folder `ChurchCast-Standard-Broadband`) and **Scene Collection > Import** (`ChurchCast-Small-Church.json`, detected as OBS Studio) both worked by hand. Selecting them showed the countdown ticking, 10 scenes, **Check for Missing Files** reported none, and the profile stored 1920x1080 at 30 fps with 1280x720 output. Switching back restored the original profile and collection. The package was extracted to `C:\ChurchCast` as the manual says.
 - Setup Wizard in a Chromium-based browser: built a ZIP with valid checksums, customised text, accent colour, countdown and noise suppression. The same customisation applied to the Small Church collection loaded in the test OBS.
 
 ## Not verified
 
 - Installation on a clean Windows computer.
-- The click-through of the **Scene Collection > Import** and **Profile > Import** dialogs (files were placed in the test OBS configuration directly; the test tooling could not control the isolated OBS window).
+- Screenshots of the Import dialogs for the guides.
 - Real cameras, capture cards, mixers, audio quality and lip sync.
 - Streaming to YouTube, Facebook or any RTMP server.
 - Optional plugins and phone cameras.
-- Extracting and importing a wizard-built ZIP end to end; custom logo appearance in OBS.
+- Importing a wizard-built ZIP through the Import dialogs (its customised collection was loaded in OBS, and the custom logo and colours appeared).
 
 ## Known issues
 
