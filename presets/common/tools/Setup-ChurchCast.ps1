@@ -71,6 +71,29 @@ function Get-DockEntries($line) {
   return ,$list.ToArray()
 }
 
+function Find-CollectionByName($dir, $name) {
+  # OBS saves an imported collection under a cleaned-up file name (spaces become underscores),
+  # so match on the collection's own name, which sits at the top level of the file.
+  if (-not (Test-Path -LiteralPath $dir)) { return $null }
+  foreach ($f in Get-ChildItem -LiteralPath $dir -Filter '*.json' -File -ErrorAction SilentlyContinue) {
+    $text = [IO.File]::ReadAllText($f.FullName)
+    $m = [regex]::Match($text, '(?m)^(?:    |\t)"name"\s*:\s*"([^"]*)"')
+    if ($m.Success -and $m.Groups[1].Value -eq $name) { return $f.FullName }
+  }
+  return $null
+}
+function Find-ProfileByName($dir, $name) {
+  if (-not (Test-Path -LiteralPath $dir)) { return $null }
+  foreach ($d in Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue) {
+    $ini = Join-Path $d.FullName 'basic.ini'
+    if (Test-Path -LiteralPath $ini) {
+      $m = [regex]::Match([IO.File]::ReadAllText($ini), '(?m)^Name=(.*?)\r?$')
+      if ($m.Success -and $m.Groups[1].Value -eq $name) { return $d.FullName }
+    }
+  }
+  return $null
+}
+
 # ---------------------------------------------------------------- undo
 $receiptPath = Join-Path $ObsConfigDir 'churchcast-install.json'
 if ($Undo) {
@@ -162,10 +185,12 @@ if ($hfUrl -ne 'file:///C:/HymnFlow') { Say "  Pointing HymnFlow at $HymnFlowFol
 try { $collection = $text | ConvertFrom-Json } catch { Fail "The scene collection file is damaged: $($source.Name). Download the package again." }
 $scenesDir = Join-Path $ObsConfigDir 'basic\scenes'
 $target = Join-Path $scenesDir ($source.BaseName + '.json')
+$found = Find-CollectionByName $scenesDir $collection.name
+if ($found) { $target = $found }
 $createdFiles = @(); $createdFolders = @()
 $doCollection = $true
 if (Test-Path -LiteralPath $target) {
-  if (-not $Replace) { Say "  A ChurchCast collection is already in OBS ($target). Left it alone. Use -Replace to replace it (a backup is made)." Yellow; $doCollection = $false }
+  if (-not $Replace) { Say "  A collection named '$($collection.name)' is already in OBS ($target). Left it alone. Use -Replace to replace it (a backup is made)." Yellow; $doCollection = $false }
   else {
     $bak = "$target.churchcast-backup-$stamp"
     if (Act "back up the existing collection to $bak") { Copy-Item -LiteralPath $target -Destination $bak }
@@ -203,6 +228,9 @@ foreach ($id in $wanted) {
   $from = Join-Path $profileRoot $map[$id]
   if (-not (Test-Path -LiteralPath $from)) { Say "  Profile folder missing in this package: $($map[$id]). Skipped." Yellow; continue }
   $to = Join-Path $ObsConfigDir ('basic\profiles\' + $map[$id])
+  $profileName = [regex]::Match([IO.File]::ReadAllText((Join-Path $from 'basic.ini')), '(?m)^Name=(.*?)\r?$').Groups[1].Value
+  $foundProfile = Find-ProfileByName (Join-Path $ObsConfigDir 'basic\profiles') $profileName
+  if ($foundProfile) { $to = $foundProfile }
   if (Test-Path -LiteralPath $to) {
     if (-not $Replace) { Say "  Profile $($map[$id]) is already in OBS. Left it alone." Yellow; continue }
     $bak = "$to.churchcast-backup-$stamp"

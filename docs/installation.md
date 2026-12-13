@@ -37,7 +37,7 @@ Each package contains `Install-ChurchCast.bat`. Close OBS, double-click it, and 
 
 Useful options: `-DryRun` (show, change nothing), `-StreamingProfile limited|standard|high|all`, `-HymnFlowFolder "D:\path"`, `-NoDock`. The script is plain text in `tools\Setup-ChurchCast.ps1`; read it first if Windows shows a warning. It runs with Windows PowerShell 5.1, which Windows 10 and 11 include.
 
-Tested (2026-12-12) by running it against throwaway OBS settings folders and then opening them in OBS 33.0.3: fresh install, repeat run, `-Replace`, `-Undo`, an existing dock list, a folder name with a space, HymnFlow one folder too deep, and refusing while OBS was open. **Not yet tested on a real church PC.**
+It recognises what is already in OBS by name, not by file name (OBS renames imported files, for example `ChurchCast_Small_Church.json`). Tested (2026-12-13) on a real OBS settings folder: it found the existing collection, Standard profile and HymnFlow dock, added only the High Speed profile when asked, and `-Undo` removed exactly that. Tested earlier (2026-12-12) by running it against throwaway OBS settings folders and then opening them in OBS 33.0.3: fresh install, repeat run, `-Replace`, `-Undo`, an existing dock list, a folder name with a space, HymnFlow one folder too deep, and refusing while OBS was open. **Not yet tested on a real church PC.**
 
 ## OBS words in plain language
 
