@@ -79,6 +79,9 @@ def zips():
             check(len({n.split('/')[0] for n in names}) == 1, f"{path.name}: needs one root folder")
             check(not any(n.endswith(("service.json", ".local.json", ".exe", ".dll")) for n in names), f"{path.name}: forbidden file")
             if "Graphics" not in path.name:
+                for n in names:
+                    if n.endswith((".ps1", ".bat")):
+                        check(z.read(n).isascii(), f"{path.name}: {n} must be plain ASCII (Windows PowerShell 5.1 reads scripts without a BOM as ANSI)")
                 for need in ("README.txt", "manifest.json", "tools/Fix-Paths.ps1", "tools/Setup-ChurchCast.ps1", "Install-ChurchCast.bat", "guides/operations-manual.html"):
                     check(any(n.endswith("/" + need) for n in names), f"{path.name}: missing {need}")
 

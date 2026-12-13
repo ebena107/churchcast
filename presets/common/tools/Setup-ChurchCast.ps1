@@ -73,11 +73,11 @@ function Get-DockEntries($line) {
 
 function Find-CollectionByName($dir, $name) {
   # OBS saves an imported collection under a cleaned-up file name (spaces become underscores),
-  # so match on the collection's own name, which sits at the top level of the file.
+  # so match on the collection's own name, which is the first key of the file.
   if (-not (Test-Path -LiteralPath $dir)) { return $null }
   foreach ($f in Get-ChildItem -LiteralPath $dir -Filter '*.json' -File -ErrorAction SilentlyContinue) {
     $text = [IO.File]::ReadAllText($f.FullName)
-    $m = [regex]::Match($text, '(?m)^(?:    |\t)"name"\s*:\s*"([^"]*)"')
+    $m = [regex]::Match($text, '\A\uFEFF?\s*\{\s*"name"\s*:\s*"([^"]*)"')   # "name" is the first key in OBS collection files
     if ($m.Success -and $m.Groups[1].Value -eq $name) { return $f.FullName }
   }
   return $null
