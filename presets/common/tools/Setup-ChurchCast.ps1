@@ -19,6 +19,12 @@
     -StreamingProfile  limited | standard | high | all   (default: your wizard choice, else standard)
     -HymnFlowFolder    where HymnFlow is  (default C:\HymnFlow)
     -NoDock            do not add the HymnFlow dock
+    -Customise         ask for your church name, logo, colour and countdown (asked by default
+                       when you run it by hand; skipped for a package the Setup Wizard already customised)
+    -NoCustomise       do not ask; install the package as it is
+    -ChurchName, -ServiceTitle, -SpeakerName, -SpeakerRole, -Contact, -ScriptureReference,
+    -Accent '#RRGGBB', -LogoPath 'C:\path\logo.png', -CountdownMinutes 10, -NoiseSuppression
+                       give your details on the command line instead of being asked
     -Replace           replace a ChurchCast item that is already in OBS (backup first)
     -Undo              remove what this assistant added earlier
     -ObsConfigDir      OBS settings folder (default %APPDATA%\obs-studio; for testing or portable OBS)
@@ -33,7 +39,19 @@ param(
   [switch]$Replace,
   [switch]$DryRun,
   [switch]$Undo,
-  [switch]$Yes
+  [switch]$Yes,
+  [switch]$Customise,
+  [switch]$NoCustomise,
+  [string]$ChurchName = '',
+  [string]$ServiceTitle = '',
+  [string]$SpeakerName = '',
+  [string]$SpeakerRole = '',
+  [string]$Contact = '',
+  [string]$ScriptureReference = '',
+  [string]$Accent = '',
+  [string]$LogoPath = '',
+  [int]$CountdownMinutes = 0,
+  [switch]$NoiseSuppression
 )
 $ErrorActionPreference = 'Stop'
 if ($PackageFolder -eq '') { $PackageFolder = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path) }
@@ -71,6 +89,50 @@ function Get-DockEntries($line) {
   return ,$list.ToArray()
 }
 
+function Read-Value($label, $default) {
+  $shown = if ($default -ne '') { " [$default]" } else { '' }
+  $v = (Read-Host "  $label$shown").Trim()
+  if ($v -eq '') { return $default }
+  return $v
+}
+function ConvertTo-ObsColour($hex) {
+  # OBS stores colours as ABGR integers (same rule as the Setup Wizard)
+  $n = [Convert]::ToInt64($hex.TrimStart('#'), 16)
+  $r = ($n -shr 16) -band 255; $g = ($n -shr 8) -band 255; $b = $n -band 255
+  return [int64](4278190080 + ($b * 65536) + ($g * 256) + $r)
+}
+function Get-AccentWarning($hex) {
+  $lum = {
+    param($h)
+    $n = [Convert]::ToInt64($h.TrimStart('#'), 16)
+    $v = @((($n -shr 16) -band 255), (($n -shr 8) -band 255), ($n -band 255)) | ForEach-Object { $c = $_ / 255.0; if ($c -le 0.03928) { $c / 12.92 } else { [Math]::Pow(($c + 0.055) / 1.055, 2.4) } }
+    return 0.2126 * $v[0] + 0.7152 * $v[1] + 0.0722 * $v[2]
+  }
+  $a = & $lum $hex; $b = & $lum '#0b1426'
+  $hi = [Math]::Max($a, $b); $lo = [Math]::Min($a, $b)
+  if ((($hi + 0.05) / ($lo + 0.05)) -lt 4.5) { return 'This accent colour is dark, so small accent-coloured text will be hard to read on the dark background. Pick a brighter colour.' }
+  return $null
+}
+function Convert-Logo($from, $to) {
+  # Fit the picture inside a transparent 512x512 square so it is not stretched.
+  Add-Type -AssemblyName System.Drawing
+  $img = [System.Drawing.Image]::FromFile($from)
+  try {
+    $size = 512
+    $bmp = New-Object System.Drawing.Bitmap $size, $size
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+    $g.Clear([System.Drawing.Color]::Transparent)
+    $scale = [Math]::Min($size / $img.Width, $size / $img.Height)
+    $w = [int]($img.Width * $scale); $h = [int]($img.Height * $scale)
+    $g.DrawImage($img, [int](($size - $w) / 2), [int](($size - $h) / 2), $w, $h)
+    $g.Dispose()
+    New-Item -ItemType Directory -Path (Split-Path -Parent $to) -Force | Out-Null
+    $bmp.Save($to, [System.Drawing.Imaging.ImageFormat]::Png)
+    $bmp.Dispose()
+  } finally { $img.Dispose() }
+}
 function Find-CollectionByName($dir, $name) {
   # OBS saves an imported collection under a cleaned-up file name (spaces become underscores),
   # so match on the collection's own name, which is the first key of the file.
@@ -196,10 +258,84 @@ if (Test-Path -LiteralPath $target) {
     if (Act "back up the existing collection to $bak") { Copy-Item -LiteralPath $target -Destination $bak }
   }
 }
+$outText = $text
 if ($doCollection) {
+  # ---- your details (church name, colour, countdown, logo)
+  $given = ($ChurchName -ne '') -or ($ServiceTitle -ne '') -or ($SpeakerName -ne '') -or ($SpeakerRole -ne '') -or ($Contact -ne '') -or ($ScriptureReference -ne '') -or ($Accent -ne '') -or ($LogoPath -ne '') -or ($CountdownMinutes -ne 0) -or $NoiseSuppression
+  $wizardMade = Test-Path -LiteralPath (Join-Path $PackageFolder 'wizard-choices.json')
+  $ask = (-not $Yes) -and (-not $NoCustomise) -and (-not $given) -and ($Customise -or -not $wizardMade)
+  if ($ask) {
+    Say '  You can put your own details on the scenes now. Press Enter to keep the shown value.'
+    if (-not (Ask '  Add your church name, logo and colours?' $true)) { $ask = $false }
+  }
+  if ($ask) {
+    $ChurchName = Read-Value 'Church name' 'Your Church Name'
+    $ServiceTitle = Read-Value 'Service title' 'Sunday Worship Service'
+    $SpeakerName = Read-Value "Speaker's name" 'Pastor Name'
+    $SpeakerRole = Read-Value 'Speaker title' 'Senior Pastor'
+    $Contact = Read-Value 'Website, phone or social handle' ''
+    $ScriptureReference = Read-Value 'Opening scripture reference (optional)' ''
+    $m = Read-Value 'Countdown minutes before the service' '10'
+    if ($m -match '^\d+$') { $CountdownMinutes = [int]$m }
+    $Accent = Read-Value 'Accent colour as #RRGGBB (changes text and lines; background pictures keep their gold)' '#f5b83d'
+    $LogoPath = Read-Value 'Logo file (PNG or JPG; drag the file here, or Enter to keep the sample logo)' ''
+    $NoiseSuppression = [switch](Ask '  Switch on noise suppression? (use it for a single microphone; leave off for a mixer)' $false)
+  }
+  $edited = $false
+  $names = @{ 'TXT Church Name' = $ChurchName; 'TXT Service Title' = $ServiceTitle; 'TXT Speaker Name' = $SpeakerName; 'TXT Speaker Role' = $SpeakerRole; 'TXT Contact' = $Contact; 'TXT Scripture Reference' = $ScriptureReference }
+  foreach ($s in $collection.sources) {
+    if ($names.ContainsKey($s.name) -and $names[$s.name] -ne '' -and $s.settings.PSObject.Properties['text']) {
+      if ($s.settings.text -ne $names[$s.name]) { $s.settings.text = $names[$s.name]; $edited = $true }
+    }
+  }
+  if ($ChurchName -ne '' -and $ChurchName -ne 'Your Church Name') { Say "  Church name: $ChurchName" }
+  if ($CountdownMinutes -ge 1) {
+    if ($CountdownMinutes -gt 180) { $CountdownMinutes = 180 }
+    foreach ($s in $collection.sources) {
+      if ($s.name -eq 'Countdown Timer' -and $s.settings.url) { $s.settings.url = ($s.settings.url -replace 'minutes=\d+', "minutes=$CountdownMinutes"); $edited = $true }
+    }
+    Say "  Countdown: $CountdownMinutes minutes"
+  }
+  if ($Accent -ne '') {
+    if ($Accent -notmatch '^#?[0-9a-fA-F]{6}$') { Say "  '$Accent' is not a colour like #F5B83D, so the accent colour was kept." Yellow }
+    else {
+      $hex = '#' + $Accent.TrimStart('#')
+      $oldColour = ConvertTo-ObsColour '#f5b83d'; $newColour = ConvertTo-ObsColour $hex
+      if ($oldColour -ne $newColour) {
+        foreach ($s in $collection.sources) { if ($s.settings.PSObject.Properties['color'] -and [int64]$s.settings.color -eq $oldColour) { $s.settings.color = $newColour; $edited = $true } }
+        Say "  Accent colour: $hex"
+        $warn = Get-AccentWarning $hex
+        if ($warn) { Say "  $warn" Yellow }
+      }
+    }
+  }
+  if ($NoiseSuppression) {
+    foreach ($s in $collection.sources) {
+      if ($s.name -eq 'Church Audio Input (assign device)') { foreach ($f in @($s.filters)) { if ($f.name -like 'Noise Suppression*') { $f.enabled = $true; $edited = $true } } }
+    }
+    Say '  Noise suppression: on'
+  }
+  if ($LogoPath -ne '') {
+    $LogoPath = $LogoPath.Trim().Trim('"').Trim("'")
+    $logoOut = Join-Path $PackageFolder 'media\logo-custom.png'
+    if (-not (Test-Path -LiteralPath $LogoPath -PathType Leaf)) { Say "  Logo file not found: $LogoPath. The sample logo was kept." Yellow }
+    elseif ($DryRun) { Say "  (dry run) would convert $LogoPath to $logoOut and use it as the logo" Yellow }
+    else {
+      try {
+        Convert-Logo $LogoPath $logoOut
+        $logoUrl = ($PackageFolder.Replace('\', '/')) + '/media/logo-custom.png'
+        foreach ($s in $collection.sources) {
+          if ($s.settings.PSObject.Properties['file'] -and ([string]$s.settings.file) -match '/media/logo\.png$') { $s.settings.file = $logoUrl; $edited = $true }
+        }
+        Say "  Logo: $LogoPath (square 512x512 copy saved as $logoOut)"
+        $createdFiles += $logoOut
+      } catch { Say "  The logo file could not be read as a picture ($($_.Exception.Message)). The sample logo was kept." Yellow }
+    }
+  }
+  if ($edited) { $outText = $collection | ConvertTo-Json -Depth 100 }
   if (Act "add scene collection '$($collection.name)' ($(@($collection.scene_order).Count) scenes)") {
     New-Item -ItemType Directory -Path $scenesDir -Force | Out-Null
-    [IO.File]::WriteAllText($target, $text, $utf8)
+    [IO.File]::WriteAllText($target, $outText, $utf8)
     $createdFiles += $target
   }
 }
