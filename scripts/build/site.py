@@ -158,11 +158,8 @@ def build_packages():
         shutil.copytree(ROOT / "presets" / "common" / "tools", stage / "tools")
         shutil.copy(ROOT / "presets" / "common" / "Install-ChurchCast.bat", stage / "Install-ChurchCast.bat")
         for bat in stage.rglob("*.bat"):  # cmd.exe expects Windows line endings
-            bat.write_bytes(bat.read_bytes().replace(b"
-", b"
-").replace(b"
-", b"
-"))
+            lf, crlf = bytes([10]), bytes([13, 10])
+            bat.write_bytes(bat.read_bytes().replace(crlf, lf).replace(lf, crlf))
         (stage / "guides" / "images").mkdir(parents=True)
         for g in PACKAGED:
             markdown = templates_md(p["id"]) if g == "scene-templates" else source_markdown(g)
